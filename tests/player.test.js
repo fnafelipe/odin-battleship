@@ -1,5 +1,6 @@
 import { Human } from "../src/modules/human.js";
 import { Computer } from "../src/modules/computer.js";
+import { Player } from "../src/modules/player.js";
 import { Board } from "../src/modules/board.js";
 
 describe("criação de um player", () => {
@@ -16,4 +17,14 @@ describe("criação de um player", () => {
     expect(computer.name).toBe("CPU");
     expect(computer.board).toBeInstanceOf(Board);
   });
+
+  test("criar jogador nao especificado", () => {
+    expect(() => {
+      const player = new Player("Felipe");
+    }).toThrow("Player class is abstract and cant be instancied");
+  });
 });
+
+describe("realização de ataques humanos", () => {
+  
+})

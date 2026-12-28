@@ -2,11 +2,10 @@ import { Board } from "./board.js";
 
 export class Player {
   constructor(name) {
+    if (new.target === Player)
+      throw new Error("Player class is abstract and cant be instancied");
+
     this.name = name;
     this.board = new Board();
-  }
-
-  attack(row, col) {
-    throw new Error("attack method needs to be processed");
   }
 }
