@@ -8,4 +8,8 @@ export class Player {
     this.name = name;
     this.board = new Board();
   }
+
+  attack() {
+    throw new Error("Attack method needs to be implemented");
+  }
 }

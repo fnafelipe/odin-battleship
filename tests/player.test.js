@@ -26,5 +26,31 @@ describe("criação de um player", () => {
 });
 
 describe("realização de ataques humanos", () => {
-  
-})
+  test("humano atacando humano", () => {
+    const human1 = new Human("Felipe");
+    const human2 = new Human("Rogerio");
+
+    human1.attack(human2, 5, 5);
+
+    expect(human2.board.shots[0]).toEqual({ hit: false, row: 5, col: 5 });
+  });
+
+  test("humano atacando computador", () => {
+    const human1 = new Human("Felipe");
+    const computer1 = new Computer();
+
+    human1.attack(computer1, 5, 5);
+
+    expect(computer1.board.shots[0]).toEqual({ hit: false, row: 5, col: 5 });
+  });
+
+  test("humano atacando nao jogador", () => {
+    const human1 = new Human("Felipe");
+
+    expect(() => human1.attack("computer", 5, 5)).toThrow(
+      "Cant attack something thats not another player",
+    );
+  });
+});
+
+describe("realização de ataques do computador", () => {});
