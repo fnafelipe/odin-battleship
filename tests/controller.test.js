@@ -64,4 +64,5 @@ describe("jogar rounds", () => {
     expect(controller2Humans.enemy.board.allShipsSunk()).toBe(true);
     expect(controller2Humans.winner).toBe(controller2Humans.player1);
   });
+
 });

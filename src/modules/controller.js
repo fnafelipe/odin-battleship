@@ -1,5 +1,6 @@
 import { Human } from "./human.js";
 import { Computer } from "./computer.js";
+import { Ship } from "./ship.js";
 
 export class Controller {
   constructor(name1, name2) {
@@ -24,5 +25,11 @@ export class Controller {
 
     if (this.enemy.board.allShipsSunk()) this.winner = this.currentPlayer;
     else this.currentPlayer = this.enemy;
+  }
+
+  positionShip(length, direction, row, col) {
+    const ship = new Ship(length);
+
+    this.currentPlayer.board.placeShip(ship, direction, row, col);
   }
 }

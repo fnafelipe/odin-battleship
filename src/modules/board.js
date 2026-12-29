@@ -1,4 +1,6 @@
 import { Ship } from "./ship.js";
+const LENGTHS = [5, 4, 3, 3, 2];
+const DIRECTIONS = ["ver", "hor"];
 
 export class Board {
   constructor() {
@@ -137,5 +139,39 @@ export class Board {
 
   allShipsSunk() {
     return this.#checkIfBoardIsNotEmpty() && this.#checkIfEveryShipIsSunk();
+  }
+
+  #sortDirection() {
+    const randomIndex = Math.floor(Math.random() * DIRECTIONS.length);
+
+    return DIRECTIONS[randomIndex];
+  }
+
+  sortPosition() {
+    return Math.floor(Math.random() * 10);
+  }
+
+  placeRandomShips() {
+    LENGTHS.forEach((length) => {
+      const ship = new Ship(length);
+
+      let placed = false;
+      let direction;
+      let row;
+      let col;
+
+      while (!placed) {
+        direction = this.#sortDirection();
+        row = this.sortPosition();
+        col = this.sortPosition();
+        try {
+          this.placeShip(ship, direction, row, col);
+
+          placed = true;
+        } catch {
+          continue;
+        }
+      }
+    });
   }
 }

@@ -72,6 +72,12 @@ describe("posicionamento de navios", () => {
       "Ship cant be placed on a non empty spot",
     );
   });
+
+  test("colocar navio aleatoriamente", () => {
+    board.placeRandomShips();
+
+    expect(board.ships).toHaveLength(5);
+  });
 });
 
 describe("receber ataques", () => {
