@@ -12,6 +12,8 @@ describe("inicialização do controller", () => {
     expect(controller1Human.player2).toBeInstanceOf(Computer);
     expect(controller1Human.currentPlayer).toEqual(controller1Human.player1);
     expect(controller1Human.currentPlayer).toBeInstanceOf(Human);
+    expect(controller1Human.enemy).toEqual(controller1Human.player2);
+    expect(controller1Human.enemy).toBeInstanceOf(Computer);
     expect(controller1Human.winner).toEqual(null);
   });
 
@@ -20,6 +22,8 @@ describe("inicialização do controller", () => {
     expect(controller2Humans.player2).toBeInstanceOf(Human);
     expect(controller2Humans.currentPlayer).toEqual(controller2Humans.player1);
     expect(controller2Humans.currentPlayer).toBeInstanceOf(Human);
+    expect(controller2Humans.enemy).toEqual(controller2Humans.player2);
+    expect(controller2Humans.enemy).toBeInstanceOf(Human);
     expect(controller2Humans.winner).toEqual(null);
   });
 });

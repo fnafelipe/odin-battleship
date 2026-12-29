@@ -6,6 +6,10 @@ export class Controller {
     this.player1 = new Human(name1);
     this.player2 = name2 !== "CPU" ? new Human(name2) : new Computer(name2);
     this.currentPlayer = this.player1;
-    this.winner = null
+    this.winner = null;
+  }
+
+  get enemy() {
+    return this.currentPlayer === this.player1 ? this.player2 : this.player1;
   }
 }
