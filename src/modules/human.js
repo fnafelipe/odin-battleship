@@ -6,7 +6,7 @@ export class Human extends Player {
   }
 
   #checkIfTargetIsOtherPlayer(enemy) {
-    if (!(enemy instanceof Player))
+    if (!(enemy instanceof Player) || enemy === this)
       throw new Error("Cant attack something thats not another player");
   }
 

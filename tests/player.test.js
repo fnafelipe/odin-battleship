@@ -51,6 +51,52 @@ describe("realização de ataques humanos", () => {
       "Cant attack something thats not another player",
     );
   });
+
+  test("humano se atacando", () => {
+    const human1 = new Human("Felipe");
+
+    expect(() => human1.attack(human1, 5, 5)).toThrow(
+      "Cant attack something thats not another player",
+    );
+  });
 });
 
-describe("realização de ataques do computador", () => {});
+describe("realização de ataques do computador", () => {
+  test("computador atacando humano", () => {
+    const computador1 = new Computer();
+    const human2 = new Human("Rogerio");
+
+    expect(human2.board.shots).toHaveLength(0);
+
+    computador1.attack(human2);
+
+    expect(human2.board.shots).toHaveLength(1);
+  });
+
+  test("computador atacando computador", () => {
+    const computador1 = new Computer();
+    const computer1 = new Computer();
+
+    expect(computer1.board.shots).toHaveLength(0);
+
+    computador1.attack(computer1, 5, 5);
+
+    expect(computer1.board.shots).toHaveLength(1);
+  });
+
+  test("computador atacando nao jogador", () => {
+    const computador1 = new Computer();
+
+    expect(() => computador1.attack("computer")).toThrow(
+      "Cant attack something thats not another player",
+    );
+  });
+
+  test("computador se atacando", () => {
+    const computador1 = new Computer();
+
+    expect(() => computador1.attack(computador1)).toThrow(
+      "Cant attack something thats not another player",
+    );
+  });
+});
