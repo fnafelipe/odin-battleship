@@ -13,5 +13,16 @@ export class Controller {
     return this.currentPlayer === this.player1 ? this.player2 : this.player1;
   }
 
-  
+  #checkIfGameIsOver() {
+    if (this.winner !== null) throw new Error("Game had already finished");
+  }
+
+  playRound(row, col) {
+    this.#checkIfGameIsOver();
+
+    this.currentPlayer.attack(this.enemy, row, col);
+
+    if (this.enemy.board.allShipsSunk()) this.winner = this.currentPlayer;
+    else this.currentPlayer = this.enemy;
+  }
 }
