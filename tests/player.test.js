@@ -99,4 +99,18 @@ describe("realização de ataques do computador", () => {
       "Cant attack something thats not another player",
     );
   });
+
+  test("computador ataca 100 vezes sem repetir casas e lança erro na 101ª", () => {
+    const computer = new Computer();
+    const human = new Human("Felipe");
+
+    for (let i = 0; i < 100; i += 1) {
+      computer.attack(human);
+    }
+
+    expect(human.board.shots).toHaveLength(100);
+    expect(() => computer.attack(human)).toThrow(
+      "Cant attack when theres no spots left",
+    );
+  });
 });
