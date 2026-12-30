@@ -9,6 +9,10 @@ export default {
     path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
   },
+  devServer: {
+    watchFiles: ["./src/template.html"],
+    open: true,
+  },
   plugins: [
     new HtmlWebpackPlugin({
       template: "./src/template.html",
